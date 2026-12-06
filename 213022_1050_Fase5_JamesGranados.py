@@ -3,13 +3,9 @@
 # Programa: Ingeniería de Telecomunicaciones
 # Código Fuente: autoría propia
 
-
-
-# Constantes
 LIMITE_HORAS = 40
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
 
-# Matriz creada desde el inicio: 4 filas con [nombre, lun, mar, mie, jue, vie]
 horas_equipo = [
     ["", 0, 0, 0, 0, 0],
     ["", 0, 0, 0, 0, 0],
@@ -18,11 +14,16 @@ horas_equipo = [
 ]
 
 
+def pedir_datos(matriz):
+    for i in range(4):
+        print("\nRecurso", i + 1, "de 4")
+        matriz[i][0] = input("  Nombre del recurso: ")
+
+        for j in range(1, 6):
+            matriz[i][j] = leer_horas(DIAS[j - 1])
+
+
 def leer_horas(dia):
-    """
-    Pide las horas de un día. Repite la pregunta mientras el valor no sea
-    un número entero entre 0 y 24.
-    """
     texto = input("  Horas trabajadas el " + dia + ": ").strip()
     while not texto.isdigit() or int(texto) > 24:
         print("  Error: ingrese un número entero entre 0 y 24.")
@@ -31,10 +32,6 @@ def leer_horas(dia):
 
 
 def calcular_jornada(fila):
-    """
-    Recibe una fila de la matriz [nombre, lun, mar, mie, jue, vie]
-    y retorna el total de horas semanales y la clasificación de la jornada.
-    """
     total = 0
     for i in range(1, 6):
         total = total + fila[i]
@@ -48,7 +45,6 @@ def calcular_jornada(fila):
 
 
 def mostrar_informe(matriz):
-    """Recorre la matriz y muestra el informe de cada recurso."""
     print()
     print("=" * 60)
     print("INFORME DE HORAS SEMANALES")
@@ -64,12 +60,5 @@ def mostrar_informe(matriz):
     print("=" * 60)
 
 
-# Programa principal: se llena la matriz por posición (fila i, columna j)
-for i in range(4):
-    print("\nRecurso", i + 1, "de 4")
-    horas_equipo[i][0] = input("  Nombre del recurso: ")
-
-    for j in range(1, 6):
-        horas_equipo[i][j] = leer_horas(DIAS[j - 1])
-
+pedir_datos(horas_equipo)
 mostrar_informe(horas_equipo)
